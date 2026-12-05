@@ -40,10 +40,6 @@ internal fun Bitmap.readQrCodeIntent(
       BarcodeScannerOptions.Builder().setBarcodeFormats(barcodeFormats.firstOrNull() ?: Barcode.FORMAT_UNKNOWN)
     }
 
-    val barcodeScanner = runCatching {
-      BarcodeScanning.getClient(optionsBuilder.build())
-    }.getOrNull()
-
     val targetBitmap = createBitmap(2000, 2000).apply {
       setHasAlpha(true)
     }.applyCanvas {
@@ -65,17 +61,24 @@ internal fun Bitmap.readQrCodeIntent(
       )
     }.run { QrProcessor.process(this) }
 
-    barcodeScanner?.let { scanner ->
-      scanner.process(InputImage.fromBitmap(targetBitmap, 0))
-        .addOnSuccessListener { codes ->
-          codes.firstNotNullOfOrNull { it }?.let {
-            onSuccess(it.toIntent())
-          }
-        }
-        .addOnFailureListener {
-          onFailure(it)
-        }
+    val scanner = runCatching {
+      BarcodeScanning.getClient(optionsBuilder.build())
+    }.getOrElse {
+      onFailure(it)
+      return@launch
     }
+
+    scanner.process(InputImage.fromBitmap(targetBitmap, 0))
+      .addOnSuccessListener { codes ->
+        val barcode = codes.firstOrNull()
+        if (barcode == null) {
+          onFailure(NoSuchElementException("No barcode found"))
+        } else {
+          onSuccess(barcode.toIntent())
+        }
+      }
+      .addOnFailureListener { onFailure(it) }
+      .addOnCompleteListener { scanner.close() }
   }
 }
 
