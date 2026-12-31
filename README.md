@@ -1,27 +1,33 @@
 ![quickie logo](https://raw.githubusercontent.com/G00fY2/quickie/gh-pages/media/logo_dark.svg#gh-dark-mode-only)
 ![quickie logo](https://raw.githubusercontent.com/G00fY2/quickie/gh-pages/media/logo_light.svg#gh-light-mode-only)
 
-**quickie** is a Quick Response (QR) Code scanning library for Android that is based on CameraX and ML Kit on-device barcode detection. It's an alternative to ZXing based libraries and written in Kotlin. **quickie** features:
-- Easy API for launching the QR scanner and receiving results by using the new Activity Result API
-- Modern design, edge-to-edge scanning view with multilingual user hint
-- Android Jetpack CameraX for communicating with the camera and showing the preview
-- ML Kit Vision API for best, fully on-device barcode recognition and decoding
+**QuickieExtended** scans QR codes and barcodes on Android with CameraX. Choose ZXing-C++ or ML Kit for on-device recognition. All variants support the Activity Result API and scanning from a bitmap.
 
-## Download [![Maven Central](https://img.shields.io/maven-central/v/io.github.g00fy2.quickie/quickie-unbundled)](https://search.maven.org/search?q=g:io.github.g00fy2.quickie)
-There are two different flavors available on `mavenCentral()`:
+## Download
 
-| Bundled                                                                             | Unbundled                                                                                                |
-|-------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------|
-| ML Kit model is bundled inside app (independent of Google Services)                 | ML Kit model will be automatically downloaded via Play Services (once while installing/updating the app) |
-| About 2.5 MB app size increase per ABI (you should use App Bundle or ABI splitting) | About 550 KB app size increase                                                                           |
-| V3 model is used (faster, more accurate)                                            | Currently V1 model will be downloaded                                                                    |
+Add JitPack alongside Google and Maven Central in `settings.gradle.kts`.
 
 ```kotlin
-// bundled:  
-implementation("io.github.g00fy2.quickie:quickie-bundled:1.12.0")
+dependencyResolutionManagement {
+    repositories {
+        google()
+        mavenCentral()
+        maven("https://jitpack.io")
+    }
+}
+```
 
-// unbundled:
-implementation("io.github.g00fy2.quickie:quickie-unbundled:1.12.0")
+Choose one dependency in the app module.
+
+```kotlin
+// Offline ZXing-C++ scanner, no Google Play services required
+implementation("com.github.T8RIN.QuickieExtended:quickie-foss:1.20.0")
+
+// ML Kit with the model included in the app
+implementation("com.github.T8RIN.QuickieExtended:quickie-bundled:1.20.0")
+
+// ML Kit with the model delivered by Google Play services
+implementation("com.github.T8RIN.QuickieExtended:quickie-unbundled:1.20.0")
 ```
 
 ## Quick Start
@@ -135,7 +141,7 @@ You can find the sample app APKs inside the [release](https://github.com/G00fY2/
 
 ## Requirements
 * AndroidX
-* Min SDK 21+ (required by CameraX)
+* Min SDK 24 (required by CameraX 1.7)
 * (Google Play Services available on the end device if using `quickie-unbundled`)
 
 ## Contributing
@@ -162,4 +168,3 @@ Thanks to everyone who contributed to quickie!
     NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM,
     DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT
     OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
-

@@ -98,11 +98,8 @@ internal class QRScannerActivity : AppCompatActivity() {
   }
 
   private fun pickImage() {
-    val intent = Intent(
-      Intent.ACTION_PICK,
-      MediaStore.Images.Media.EXTERNAL_CONTENT_URI
-    ).apply {
-      type = "image/*"
+    val intent = Intent(Intent.ACTION_PICK).apply {
+      setDataAndType(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, "image/*")
       putExtra(Intent.EXTRA_ALLOW_MULTIPLE, false)
     }
     pickImageLauncher.launch(
@@ -202,7 +199,7 @@ internal class QRScannerActivity : AppCompatActivity() {
               },
               onFailure = { exception -> onFailure(exception) },
               onPassCompleted = { failureOccurred -> onPassCompleted(failureOccurred) }
-            )
+            ).also(lifecycle::addObserver)
           )
         }
 

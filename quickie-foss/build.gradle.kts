@@ -12,7 +12,6 @@ afterEvaluate {
     publications {
       create<MavenPublication>("mavenJava") {
         from(components["release"])
-        version = "1.12.4"
         groupId = "com.github.t8rin"
         artifactId = "quickie-foss"
       }
@@ -25,6 +24,7 @@ android {
   resourcePrefix = "quickie"
 
   compileSdk = libs.versions.androidCompileSdk.get().toIntOrNull()
+  sourceSets.getByName("main").kotlin.directories.add("../shared/src/main/kotlin")
   defaultConfig {
     minSdk = libs.versions.androidMinSdk.get().toIntOrNull()
   }
@@ -61,6 +61,7 @@ dependencies {
   implementation(libs.androidx.cameraLifecycle)
   implementation(libs.androidx.cameraPreview)
   implementation(libs.zxing.core)
+  implementation(libs.zxing.cpp)
 
   testImplementation(libs.test.junitApi)
   testRuntimeOnly(libs.test.junitEngine)

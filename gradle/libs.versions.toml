@@ -3,7 +3,7 @@ androidMinSdk = "23"
 androidTargetSdk = "37"
 androidCompileSdk = "37"
 
-quickie = "1.19.1"
+quickie = "1.20.0"
 
 androidGradle = "9.5.3"
 kotlin = "2.4.21"
@@ -23,11 +23,15 @@ barcodeScanning = "17.3.0"
 barcodeScanningGms = "18.3.1"
 coil = "3.6.3"
 ezVcard = "0.12.2"
-zxingCore = "3.5.4"
+zxingCore = "3.6.0"
+zxingCpp = "3.2.3"
+coroutines = "1.11.0"
 material = "1.14.0"
 
 [libraries]
 material = { module = "com.google.android.material:material", version.ref = "material" }
+zxing-cpp = { module = "io.github.zxing-cpp:android", version.ref = "zxingCpp" }
+coroutines-play-services = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-play-services", version.ref = "coroutines" }
 zxing-core = { module = "com.google.zxing:core", version.ref = "zxingCore" }
 coil = { module = "io.coil-kt.coil3:coil", version.ref = "coil" }
 androidx-appcompat = { module = "androidx.appcompat:appcompat", version.ref = "appcompat" }

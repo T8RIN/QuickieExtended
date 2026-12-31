@@ -8,7 +8,7 @@ android {
   namespace = "io.github.g00fy2.quickiesample"
   compileSdk = libs.versions.androidCompileSdk.get().toIntOrNull()
   defaultConfig {
-    minSdk = libs.versions.androidMinSdk.get().toIntOrNull()
+    minSdk = 24 // CameraX 1.7
     targetSdk = libs.versions.androidTargetSdk.get().toIntOrNull()
     applicationId = "io.github.g00fy2.quickiesample"
     versionCode = 1

@@ -90,11 +90,8 @@ internal class QRScannerActivity : AppCompatActivity() {
   }
 
   private fun pickImage() {
-    val intent = Intent(
-      Intent.ACTION_PICK,
-      MediaStore.Images.Media.EXTERNAL_CONTENT_URI
-    ).apply {
-      type = "image/*"
+    val intent = Intent(Intent.ACTION_PICK).apply {
+      setDataAndType(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, "image/*")
       putExtra(Intent.EXTRA_ALLOW_MULTIPLE, false)
     }
     pickImageLauncher.launch(
@@ -225,7 +222,7 @@ internal class QRScannerActivity : AppCompatActivity() {
     }, ContextCompat.getMainExecutor(this))
   }
 
-  private fun onSuccess(result: Intent) {
+  private fun onSuccess(result: Intent) = runOnUiThread {
     binding.overlayView.isHighlighted = true
     if (hapticFeedback) {
       binding.overlayView.reallyPerformHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP)
@@ -251,12 +248,12 @@ internal class QRScannerActivity : AppCompatActivity() {
   private fun Context.isTouchExplorationEnabled(): Boolean =
     getSystemService<AccessibilityManager>()?.isTouchExplorationEnabled == true
 
-  private fun onFailure(exception: Throwable) {
+  private fun onFailure(exception: Throwable) = runOnUiThread {
     setResult(RESULT_ERROR, Intent().putExtra(EXTRA_RESULT_EXCEPTION, Exception(exception)))
     finish()
   }
 
-  private fun onPassCompleted(failureOccurred: Boolean) {
+  private fun onPassCompleted(failureOccurred: Boolean) = runOnUiThread {
     if (!isFinishing) binding.overlayView.isLoading = failureOccurred
   }
 

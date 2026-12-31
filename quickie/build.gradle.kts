@@ -13,6 +13,7 @@ android {
   resourcePrefix = "quickie"
 
   compileSdk = libs.versions.androidCompileSdk.get().toIntOrNull()
+  sourceSets.getByName("main").kotlin.directories.add("../shared/src/main/kotlin")
   defaultConfig {
     minSdk = libs.versions.androidMinSdk.get().toIntOrNull()
   }
@@ -31,8 +32,8 @@ android {
     create("unbundled").dimension = "mlkit"
   }
   sourceSets {
-    getByName("bundled").java.srcDirs("src/bundled/kotlin")
-    getByName("unbundled").java.srcDirs("src/unbundled/kotlin")
+    getByName("bundled").java.directories.add("src/bundled/kotlin")
+    getByName("unbundled").java.directories.add("src/unbundled/kotlin")
   }
   publishing {
     singleVariant("bundledRelease")
@@ -58,6 +59,7 @@ dependencies {
   implementation(libs.androidx.cameraLifecycle)
   implementation(libs.androidx.cameraPreview)
 
+  implementation(libs.coroutines.play.services)
   add("bundledImplementation", libs.mlkit.barcodeScanning)
   add("unbundledImplementation", libs.mlkit.barcodeScanningGms)
 
